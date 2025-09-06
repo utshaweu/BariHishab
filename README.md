@@ -1,123 +1,97 @@
-#BariHishab – Full App Documentation (Updated with Total Bill)
+# 📱 BariHishab – House Expense Manager
 
-1. Overview
+BariHishab is a **React Native** mobile application for tracking and managing house-related expenses such as rent, service charges, electricity bills, and gas bills.  
+It provides simple **CRUD (Create, Read, Update, Delete)** functionality with **local storage persistence** using `AsyncStorage`.
 
-BariHishab is a React Native mobile application designed to track and manage house-related expenses such as rent, service charges, electricity bills, and gas bills. The app provides simple CRUD (Create, Read, Update, Delete) functionality with data persistence using local storage (via AsyncStorage or similar).
+---
 
-2. App Pages
-2.1 Create/Edit Page
+## 🚀 Features
 
-This page is used to add new records or update existing records.
+- Add, edit, and delete expense records.
+- Auto-calculated fields for **Total Bill** and **Total Reading**.
+- Data persistence via **AsyncStorage**.
+- Dynamic dropdown for Gas Bill companies.
+- Clean tabular display of records on Landing Page.
+- Confirmation dialog before deleting records.
 
-Fields & Input Details:
+---
 
-House Rent Date → Date Picker
+## 📂 App Pages
 
-Rent Amount → Numeric Input
+### 1. Create/Edit Page
+Used to **add new records** or **update existing records**.
 
-Service Charge → Numeric Input
+#### Fields & Inputs:
+- **House Rent Date** → Date Picker  
+- **Rent Amount** → Numeric Input  
+- **Service Charge** → Numeric Input  
+- **Service Charge Date** → Date Picker  
 
-Service Charge Date → Date Picker
+#### Current Bill (Composite Field):
+- Unit Price → Numeric Input  
+- Demand Charge → Numeric Input  
+- VAT → Numeric Input  
+- **Total Bill (auto-calculated)** → `Unit Price + Demand Charge + VAT` (read-only)  
 
-Current Bill Amount (composite field):
+#### Current Bill Date (Range):
+- From Date → Date Picker  
+- To Date → Date Picker  
 
-Unit Price → Numeric Input
+#### Current Unit (Auto-calculated):
+- Past Reading → Numeric Input  
+- Present Reading → Numeric Input  
+- **Total Reading = Present – Past** (read-only)  
 
-Demand Charge → Numeric Input
+#### Gas Bill:
+- Gas Bill Amount → Numeric Input  
+- Gas Bill Company → Dropdown (modal)  
+  - Default: Titas Gas, Bakhrabad Gas, Jalalabad Gas, Sundarban Gas  
+  - Users can **add new company dynamically**  
+- Gas Bill Date → Date Picker  
 
-VAT → Numeric Input
+#### Actions:
+- **Save** → Stores record in local storage  
+- **Edit** → Updates existing record  
+- **Cancel** → Navigates back without saving  
 
-Total Bill → Auto-calculated field → Unit Price + Demand Charge + VAT (read-only)
+---
 
-Current Bill Date (Range) → Two Date Pickers:
+### 2. Landing Page
+Displays all saved records in a **tabular format**.
 
-From Date
+#### Table Columns:
+- House Rent Date  
+- Rent Amount  
+- Service Charge & Date  
+- Current Bill (Unit Price, Demand Charge, VAT, Total Bill, Total Reading)  
+- Current Bill Date (From – To)  
+- Gas Bill Company, Amount, and Date  
 
-To Date
+#### Actions per row:
+- **Edit** → Opens Create/Edit Page with pre-filled data  
+- **Delete** → Removes record from local storage (with confirmation)  
 
-Current Unit (auto-calculated field):
+#### Data Handling:
+- Records are loaded from local storage on page load  
+- Table refreshes in real-time after **add/edit/delete**  
 
-Past Reading → Numeric Input
+---
 
-Present Reading → Numeric Input
+### 3. Delete Functionality
+- Deletion is done directly inside the **Landing Page**  
+- Flow:  
+  1. User clicks **Delete**  
+  2. Confirmation popup → *“Are you sure you want to delete this record?”*  
+  3. On confirmation → Record removed & table auto-refreshes  
 
-Total Reading = Present Reading – Past Reading (auto-calculated, read-only)
+---
 
-Gas Bill Amount → Numeric Input
+## 💾 Data Storage
 
-Gas Bill Company Name → Dropdown (opens as modal):
+All records are stored locally using **AsyncStorage** as an array of objects.
 
-Options: Titas Gas, Bakhrabad Gas, Jalalabad Gas, Sundarban Gas, etc.
-
-Users can add a new company name dynamically inside the modal.
-
-Gas Bill Date → Date Picker
-
-Actions:
-
-Save → Stores the record in local storage.
-
-Edit → Updates selected record (when coming from Landing Page).
-
-Cancel → Navigates back to Landing Page without saving.
-
-2.2 Landing Page
-
-This page displays all saved records in a tabular format.
-
-Features:
-
-Table Columns:
-
-House Rent Date
-
-Rent Amount
-
-Service Charge & Date
-
-Current Bill (Unit Price, Demand Charge, VAT, Total Bill, Total Reading)
-
-Current Bill Date → From – To
-
-Gas Bill Company Name, Amount, and Date
-
-Action Buttons (per row):
-
-Edit → Opens Create/Edit Page with pre-filled data.
-
-Delete → Removes the record from local storage (with confirmation popup).
-
-Data Handling:
-
-Data is retrieved from local storage on page load.
-
-Table updates in real-time after adding, editing, or deleting a record.
-
-2.3 Delete Functionality (Inside Landing Page)
-
-No separate Delete Page; deletion happens directly in Landing Page.
-
-Flow:
-
-User clicks the Delete button on a row.
-
-A confirmation dialog appears → “Are you sure you want to delete this record?”
-
-On confirmation:
-
-The record is removed from local storage.
-
-The Landing Page table refreshes automatically.
-
-3. Data Storage
-Storage Method:
-
-All data will be saved in local storage using AsyncStorage (or equivalent).
-
-Data structure is an array of objects where each object represents one record.
-
-
-Example Data Structure:
+#### Example Data Structure:
+```json
 [
   {
     "id": "1",
@@ -129,7 +103,7 @@ Example Data Structure:
       "unitPrice": 8,
       "demandCharge": 300,
       "vat": 50,
-      "totalBill": 358,   // Auto-calculated
+      "totalBill": 358,
       "pastReading": 500,
       "presentReading": 600,
       "totalReading": 100
@@ -144,52 +118,58 @@ Example Data Structure:
   }
 ]
 
-4. User Workflow
+## 🔄 User Workflow
 
-Open App → Landing Page
+1. **Open App → Landing Page**  
+   - If no data → Show *“No records found”*  
+   - If data exists → Show table with all saved records  
 
-If no data exists → “No records found” message.
+2. **Add New Record → Create/Edit Page**  
+   - Fill in details  
+   - Auto-calculations (Total Bill, Total Reading) happen automatically  
+   - Click **Save** → Record stored in local storage  
+   - Redirected back to Landing Page (table refreshes)  
 
-If data exists → Show table with all saved records.
+3. **Edit Record → Create/Edit Page**  
+   - Open record from table (pre-filled values)  
+   - Update details → Auto-recalculate totals  
+   - Click **Save** → Updates stored in local storage  
+   - Landing Page updates automatically  
 
-Add New Record → Create/Edit Page
+4. **Delete Record → Landing Page**  
+   - Click **Delete** on a record  
+   - Confirmation popup appears (*“Are you sure you want to delete this record?”*)  
+   - On confirm → Record removed from local storage  
+   - Table refreshes automatically  
 
-User fills in details and clicks Save.
+---
 
-Total Bill is auto-calculated.
+## 🔮 Future Enhancements
 
-Record is stored in local storage.
+- 📊 Export data to **Excel/CSV**  
+- 📅 Monthly/Yearly **expense reports**  
+- ☁️ Cloud sync with **Firebase/Supabase** for backup  
+- 🔑 User **authentication & login**  
 
-Redirect back to Landing Page → table refreshes.
 
-Edit Record → Create/Edit Page
+## 📦 Installation & Setup
 
-User clicks Edit on a row.
+```bash
+# Clone repository
+git clone https://github.com/your-username/barihishab.git
 
-Record details are pre-filled in form.
+# Navigate into project
+cd barihishab
 
-User updates data → Total Bill recalculates automatically.
+# Install dependencies
+npm install
 
-Changes are stored in local storage.
+# Run on Android
+npm run android
 
-Redirect back to Landing Page → updated table shows new values.
+# Run on iOS
+npm run ios
 
-Delete Record → Landing Page
+# Run with Expo (if using Expo setup)
+npm start
 
-User clicks Delete on a row.
-
-Confirmation popup appears.
-
-On confirmation → record is deleted from local storage.
-
-Table refreshes automatically.
-
-5. Future Enhancements (Optional)
-
-Export data to Excel/CSV.
-
-Monthly/Yearly expense reports.
-
-Cloud sync (Firebase or Supabase) for backup.
-
-Authentication (User login).
