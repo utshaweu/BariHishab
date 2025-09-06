@@ -1,97 +1,195 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+#BariHishab – Full App Documentation (Updated with Total Bill)
 
-# Getting Started
+1. Overview
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+BariHishab is a React Native mobile application designed to track and manage house-related expenses such as rent, service charges, electricity bills, and gas bills. The app provides simple CRUD (Create, Read, Update, Delete) functionality with data persistence using local storage (via AsyncStorage or similar).
 
-## Step 1: Start Metro
+2. App Pages
+2.1 Create/Edit Page
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+This page is used to add new records or update existing records.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+Fields & Input Details:
 
-```sh
-# Using npm
-npm start
+House Rent Date → Date Picker
 
-# OR using Yarn
-yarn start
-```
+Rent Amount → Numeric Input
 
-## Step 2: Build and run your app
+Service Charge → Numeric Input
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+Service Charge Date → Date Picker
 
-### Android
+Current Bill Amount (composite field):
 
-```sh
-# Using npm
-npm run android
+Unit Price → Numeric Input
 
-# OR using Yarn
-yarn android
-```
+Demand Charge → Numeric Input
 
-### iOS
+VAT → Numeric Input
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+Total Bill → Auto-calculated field → Unit Price + Demand Charge + VAT (read-only)
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+Current Bill Date (Range) → Two Date Pickers:
 
-```sh
-bundle install
-```
+From Date
 
-Then, and every time you update your native dependencies, run:
+To Date
 
-```sh
-bundle exec pod install
-```
+Current Unit (auto-calculated field):
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+Past Reading → Numeric Input
 
-```sh
-# Using npm
-npm run ios
+Present Reading → Numeric Input
 
-# OR using Yarn
-yarn ios
-```
+Total Reading = Present Reading – Past Reading (auto-calculated, read-only)
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+Gas Bill Amount → Numeric Input
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+Gas Bill Company Name → Dropdown (opens as modal):
 
-## Step 3: Modify your app
+Options: Titas Gas, Bakhrabad Gas, Jalalabad Gas, Sundarban Gas, etc.
 
-Now that you have successfully run the app, let's make changes!
+Users can add a new company name dynamically inside the modal.
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+Gas Bill Date → Date Picker
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+Actions:
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+Save → Stores the record in local storage.
 
-## Congratulations! :tada:
+Edit → Updates selected record (when coming from Landing Page).
 
-You've successfully run and modified your React Native App. :partying_face:
+Cancel → Navigates back to Landing Page without saving.
 
-### Now what?
+2.2 Landing Page
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+This page displays all saved records in a tabular format.
 
-# Troubleshooting
+Features:
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+Table Columns:
 
-# Learn More
+House Rent Date
 
-To learn more about React Native, take a look at the following resources:
+Rent Amount
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Service Charge & Date
+
+Current Bill (Unit Price, Demand Charge, VAT, Total Bill, Total Reading)
+
+Current Bill Date → From – To
+
+Gas Bill Company Name, Amount, and Date
+
+Action Buttons (per row):
+
+Edit → Opens Create/Edit Page with pre-filled data.
+
+Delete → Removes the record from local storage (with confirmation popup).
+
+Data Handling:
+
+Data is retrieved from local storage on page load.
+
+Table updates in real-time after adding, editing, or deleting a record.
+
+2.3 Delete Functionality (Inside Landing Page)
+
+No separate Delete Page; deletion happens directly in Landing Page.
+
+Flow:
+
+User clicks the Delete button on a row.
+
+A confirmation dialog appears → “Are you sure you want to delete this record?”
+
+On confirmation:
+
+The record is removed from local storage.
+
+The Landing Page table refreshes automatically.
+
+3. Data Storage
+Storage Method:
+
+All data will be saved in local storage using AsyncStorage (or equivalent).
+
+Data structure is an array of objects where each object represents one record.
+
+
+Example Data Structure:
+[
+  {
+    "id": "1",
+    "rentDate": "2025-09-01",
+    "rentAmount": 15000,
+    "serviceCharge": 2000,
+    "serviceChargeDate": "2025-09-02",
+    "currentBill": {
+      "unitPrice": 8,
+      "demandCharge": 300,
+      "vat": 50,
+      "totalBill": 358,   // Auto-calculated
+      "pastReading": 500,
+      "presentReading": 600,
+      "totalReading": 100
+    },
+    "currentBillDate": {
+      "from": "2025-09-01",
+      "to": "2025-09-30"
+    },
+    "gasBillAmount": 1200,
+    "gasBillCompany": "Titas Gas",
+    "gasBillDate": "2025-09-05"
+  }
+]
+
+4. User Workflow
+
+Open App → Landing Page
+
+If no data exists → “No records found” message.
+
+If data exists → Show table with all saved records.
+
+Add New Record → Create/Edit Page
+
+User fills in details and clicks Save.
+
+Total Bill is auto-calculated.
+
+Record is stored in local storage.
+
+Redirect back to Landing Page → table refreshes.
+
+Edit Record → Create/Edit Page
+
+User clicks Edit on a row.
+
+Record details are pre-filled in form.
+
+User updates data → Total Bill recalculates automatically.
+
+Changes are stored in local storage.
+
+Redirect back to Landing Page → updated table shows new values.
+
+Delete Record → Landing Page
+
+User clicks Delete on a row.
+
+Confirmation popup appears.
+
+On confirmation → record is deleted from local storage.
+
+Table refreshes automatically.
+
+5. Future Enhancements (Optional)
+
+Export data to Excel/CSV.
+
+Monthly/Yearly expense reports.
+
+Cloud sync (Firebase or Supabase) for backup.
+
+Authentication (User login).
