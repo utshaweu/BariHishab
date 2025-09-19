@@ -9,7 +9,9 @@ import {
 } from 'react-native';
 import { Formik } from 'formik';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { DatePickerField, InputField, SelectField } from '../common/components';
+import HeaderSection from './components/HeaderSection';
+import ElectricBillSection from './components/ElectricBillSection';
+import GasBillSection from './components/GasBillSection';
 
 const initialGasCompanies = [
   'Petronas 12L',
@@ -80,171 +82,46 @@ const CreateEditForm = () => {
     }
   };
 
-  // No date picker handlers needed as they're handled in the DatePickerField component
-
   return (
     <Formik
       initialValues={initialValues}
       onSubmit={handleSubmit}
     >
       {({ handleSubmit: onSubmit, values, setFieldValue }) => (
-        <ScrollView contentContainerStyle={styles.scrollContent}>
-          <Text style={styles.header}>Create / Edit Record</Text>
+        <View style={styles.container}>
+          <ScrollView contentContainerStyle={styles.scrollContent}>
+            <Text style={styles.header}>Create / Edit Record</Text>
 
-          {/* House Rent Date */}
-          <DatePickerField
-            label="House Rent Date"
-            value={values.houseRentDate}
-            onDateChange={(date) => setFieldValue('houseRentDate', date)}
-          />
-
-          {/* Rent Amount */}
-          <InputField
-            label="Rent Amount"
-            keyboardType="numeric"
-            value={values.rentAmount}
-            onChangeText={(value) => setFieldValue('rentAmount', value)}
-            placeholder="Enter rent amount"
-          />
-
-          {/* Service Charge */}
-          <InputField
-            label="Service Charge"
-            keyboardType="numeric"
-            value={values.serviceCharge}
-            onChangeText={(value) => setFieldValue('serviceCharge', value)}
-            placeholder="Enter service charge"
-          />
-
-          {/* Service Charge Date */}
-          <DatePickerField
-            label="Service Charge Date"
-            value={values.serviceChargeDate}
-            onDateChange={(date) => setFieldValue('serviceChargeDate', date)}
-          />
-
-          {/* Electric Bill Section */}
-          <Text style={styles.sectionHeader}>Electric Bill</Text>
-          <InputField
-            label="Unit Price Used"
-            keyboardType="numeric"
-            value={values.unitPrice}
-            onChangeText={(value) => setFieldValue('unitPrice', value)}
-            placeholder="Unit Price"
-          />
-          <InputField
-            label="Demand Charge"
-            keyboardType="numeric"
-            value={values.demandCharge}
-            onChangeText={(value) => setFieldValue('demandCharge', value)}
-            placeholder="Demand Charge"
-          />
-          <InputField
-            label="VAT"
-            keyboardType="numeric"
-            value={values.vat}
-            onChangeText={(value) => setFieldValue('vat', value)}
-            placeholder="VAT"
-          />
-          <InputField
-            label="Total Bill (Taka)"
-            value={(
-              (parseFloat(values.unitPrice) || 0) +
-              (parseFloat(values.demandCharge) || 0) +
-              (parseFloat(values.vat) || 0)
-            ).toString()}
-            readonly
-          />
-          <View style={styles.inputGroupRow}>
-            <View style={styles.flex1}>
-              <DatePickerField
-                label="Current Date"
-                value={values.currentBillFromDate}
-                onDateChange={(date) => setFieldValue('currentBillFromDate', date)}
-              />
-            </View>
-            <View style={styles.flex1}>
-              <DatePickerField
-                label="Past Date"
-                value={values.currentBillToDate}
-                onDateChange={(date) => setFieldValue('currentBillToDate', date)}
-              />
-            </View>
-          </View>
-          <View style={styles.inputGroupRow}>
-            <InputField
-              label="Present Reading"
-              keyboardType="numeric"
-              value={values.presentReading}
-              onChangeText={(value) => setFieldValue('presentReading', value)}
-              placeholder="Present Reading"
-              containerStyle={styles.flex1}
+            <HeaderSection values={values} setFieldValue={setFieldValue} />
+            <ElectricBillSection values={values} setFieldValue={setFieldValue} />
+            <GasBillSection
+              values={values}
+              setFieldValue={setFieldValue}
+              gasCompanies={gasCompanies}
+              onAddGasCompany={(newCompany) => setGasCompanies([...gasCompanies, newCompany])}
             />
-            <InputField
-              label="Past Reading"
-              keyboardType="numeric"
-              value={values.pastReading}
-              onChangeText={(value) => setFieldValue('pastReading', value)}
-              placeholder="Past Reading"
-              containerStyle={styles.flex1}
-            />
-          </View>
-          <InputField
-            label="Total Reading (auto)"
-            value={(
-              (parseFloat(values.presentReading) || 0) -
-              (parseFloat(values.pastReading) || 0)
-            ).toString()}
-            readonly
-          />
+          </ScrollView>
 
-          {/* Gas Bill Section */}
-          <Text style={styles.sectionHeader}>Gas Bill</Text>
-          <InputField
-            label="Gas Bill Amount"
-            keyboardType="numeric"
-            value={values.gasBillAmount}
-            onChangeText={(value) => setFieldValue('gasBillAmount', value)}
-            placeholder="Gas Bill Amount"
-          />
-          <SelectField
-            label="Gas Bill Company Name"
-            value={values.gasBillCompany}
-            options={gasCompanies}
-            onSelect={(value) => setFieldValue('gasBillCompany', value)}
-            onAddOption={(newCompany) => {
-              setGasCompanies([...gasCompanies, newCompany]);
-            }}
-            placeholder="Select Company"
-          />
-          <DatePickerField
-            label="Gas Bill Date"
-            value={values.gasBillDate}
-            onDateChange={(date) => setFieldValue('gasBillDate', date)}
-          />
-
-          {/* Actions */}
+          {/* Fixed Buttons */}
           <View style={styles.buttonRow}>
             <TouchableOpacity style={styles.saveButton} onPress={() => onSubmit()}>
               <Text style={styles.saveButtonText}>Save</Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.cancelButton}
-              onPress={() =>
-                Alert.alert('Cancel', 'Back to Landing Page (not implemented)')
-              }
+              onPress={() => Alert.alert('Cancel', 'Back to Landing Page (not implemented)')}
             >
-              <Text>Cancel</Text>
+              <Text style={styles.cancelButtonText}>Cancel</Text>
             </TouchableOpacity>
           </View>
-        </ScrollView>
+        </View>
       )}
     </Formik>
   );
 };
 
 const styles = StyleSheet.create({
-  flex1: {
+  container: {
     flex: 1,
   },
   scrollContent: {
@@ -256,23 +133,19 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: 16,
     textAlign: 'center',
-  },
-  sectionHeader: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginTop: 20,
-    marginBottom: 8,
-  },
-  inputGroupRow: {
-    flexDirection: 'row',
-    gap: 8,
-    marginBottom: 14,
+    fontFamily: 'EpundaSlab',
   },
   buttonRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 24,
-    gap: 12,
+    padding: 16,
+    backgroundColor: '#fff',
+    borderTopWidth: 1,
+    borderTopColor: '#ccc',
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
   },
   saveButton: {
     flex: 1,
@@ -284,6 +157,8 @@ const styles = StyleSheet.create({
   },
   saveButtonText: {
     color: '#fff',
+    fontFamily: 'EpundaSlab',
+    fontWeight: 'normal',
   },
   cancelButton: {
     flex: 1,
@@ -292,7 +167,10 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     alignItems: 'center',
     marginLeft: 8,
-    marginTop: 0,
+  },
+  cancelButtonText: {
+    fontFamily: 'EpundaSlab',
+    fontWeight: 'normal',
   },
 });
 

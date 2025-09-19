@@ -1,0 +1,21 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "assets/fonts/EpundaSlab-Bold.ttf",
+      "sha1": "601b4bbe59c07d890d8d7010a7b6c78144a691f2"
+    },
+    {
+      "path": "assets/fonts/EpundaSlab-ExtraBoldItalic.ttf",
+      "sha1": "a77f741fecac1523bad756cd5a3358ddd4f56369"
+    },
+    {
+      "path": "assets/fonts/EpundaSlab-Medium.ttf",
+      "sha1": "f79508404f9ae5fcf2f650a88774bc6e5785ff1e"
+    },
+    {
+      "path": "assets/fonts/EpundaSlab-Regular.ttf",
+      "sha1": "634f6a250520220431d522738d68d98bf57cb160"
+    }
+  ]
+}
